@@ -1,0 +1,20 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userprefs
+*.vsp
+*.vspscc
+
+# VS Code settings
+.vscode/
+
+# Rider settings
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
