@@ -6,6 +6,9 @@
     <RootNamespace>Homework_9</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+
+    <StartupObject>MainClass3</StartupObject>
+
   </PropertyGroup>
 
 </Project>
