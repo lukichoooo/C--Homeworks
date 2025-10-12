@@ -19,7 +19,11 @@ class MainClass
             Console.WriteLine("Please select an option:");
             Console.WriteLine("1. Create an account");
             Console.WriteLine("2. Make a transaction");
-            Console.WriteLine("3. Exit");
+            Console.WriteLine("3. Login");
+            Console.WriteLine("4. Logout");
+            Console.WriteLine("5. Print history");
+            Console.WriteLine("6. Change pin");
+            Console.WriteLine("7. Exit");
 
             switch (Console.ReadLine())
             {
@@ -27,10 +31,23 @@ class MainClass
                     accountService.CreateAccount();
                     break;
                 case "2":
-                    accountService.MakeTransaction();
+                    accountService.Login();
                     break;
                 case "3":
-                    Console.WriteLine("Goodbye!");
+                    accountService.Logout();
+                    break;
+                case "4":
+                    accountService.MakeTransaction();
+                    break;
+                case "5":
+                    accountService.PrintHistory();
+                    break;
+                case "6":
+                    accountService.ChangePin();
+                    break;
+                case "7":
+                    Console.WriteLine("Goodbye! Logging you out...");
+                    accountService.Logout();
                     exit = true;
                     break;
                 default:

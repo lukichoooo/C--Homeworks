@@ -8,43 +8,16 @@ class AccountService
     private readonly ILogger<AccountService> logger;
     private readonly Bank bank = new Bank();
 
+    private Account? currentUser = null;
+
     public AccountService(ILogger<AccountService> logger)
     {
         this.logger = logger;
     }
 
-
-
-
-    private void CheckAccountCredentials(Account account)
-    {
-        if (account == null || account.info == null || account.info.cardDetails == null)
-            throw new BadCredentialsException("Missing account information.");
-
-        var info = account.info;
-        var card = info.cardDetails;
-
-        if (string.IsNullOrWhiteSpace(info.firstName) || string.IsNullOrWhiteSpace(info.lastName))
-            throw new BadCredentialsException("First name or last name cannot be empty.");
-
-        if (string.IsNullOrWhiteSpace(card.cardNumber) || card.cardNumber.Length != 16)
-            throw new BadCredentialsException("Card number must be 16 digits.");
-
-        if (string.IsNullOrWhiteSpace(card.expirationDate) || card.expirationDate.Length != 5 || card.expirationDate[2] != '/')
-            throw new BadCredentialsException("Expiration date must be in MM/YY format.");
-
-        if (string.IsNullOrWhiteSpace(card.CVC) || card.CVC.Length != 3)
-            throw new BadCredentialsException("CVC must be 3 digits.");
-
-        if (account.pinCode < 1000 || account.pinCode > 999999)
-            throw new BadCredentialsException("PIN code must be 4–6 digits.");
-
-        Console.WriteLine("✅ Account credentials look valid.");
-    }
-
-
     public void CreateAccount()
     {
+        currentUser = null;
         Console.WriteLine("please enter your firstName!");
         string firstName = Console.ReadLine();
 
@@ -66,6 +39,114 @@ class AccountService
         CardDetails cardDetails = new CardDetails(cardNumber, expirationDate, CVC);
         Account acc = new Account(new AccountInfo(firstName, lastName, cardDetails), pinCode);
 
+        CreateAccountHelper(acc);
+    }
+    public void Login()
+    {
+        Console.WriteLine("Please enter your card number:");
+        string cardNumber = Console.ReadLine();
+
+        Console.WriteLine("Please enter your pin code:");
+        int pinCode = int.Parse(Console.ReadLine());
+
+        currentUser = GetAccountByCardNumber(cardNumber);
+
+        if (currentUser != null && currentUser.PinCode == pinCode)
+        {
+            Console.WriteLine($"Welcome back, {currentUser.Info.FirstName} {currentUser.Info.LastName}!");
+        }
+        else
+            Console.WriteLine("Invalid card number or pin code. Try again.");
+    }
+
+    public void Logout()
+    {
+        if (currentUser == null)
+            Console.WriteLine("You are not logged in.");
+        else currentUser = null;
+    }
+
+    public void MakeTransaction()
+    {
+        if (currentUser == null)
+        {
+            Console.WriteLine("Please enter your card number:");
+            string cardNumber = Console.ReadLine();
+
+            Console.WriteLine("Please enter your pin code:");
+            int pinCode = int.Parse(Console.ReadLine());
+
+            currentUser = GetAccountByCardNumber(cardNumber);
+
+            if (currentUser == null || currentUser.PinCode != pinCode)
+            {
+                Console.WriteLine("Invalid card number or pin code. Try again.");
+                return;
+            }
+        }
+
+
+        Console.WriteLine("Please select an option:");
+        Console.WriteLine("1. Deposit");
+        Console.WriteLine("2. Withdraw");
+
+        switch (Console.ReadLine())
+        {
+            case "1":
+                Console.WriteLine("Please enter the amount to deposit:");
+                Transaction transaction = new Transaction("Deposit", double.Parse(Console.ReadLine()));
+                currentUser.Deposit(transaction);
+                break;
+            case "2":
+                Console.WriteLine("Please enter the amount to withdraw:");
+                transaction = new Transaction("Withdraw", double.Parse(Console.ReadLine()));
+                currentUser.Withdraw(transaction);
+                break;
+            default:
+                Console.WriteLine("Invalid option.");
+                break;
+        }
+    }
+
+    internal void PrintHistory()
+    {
+        if (currentUser == null)
+            Console.WriteLine("You are not logged in.");
+        else
+            Console.WriteLine(currentUser.GetTransactionsHistory());
+    }
+
+    internal void ChangePin()
+    {
+        if (currentUser == null)
+            Console.WriteLine("You are not logged in.");
+        else
+        {
+            Console.WriteLine("Please enter your new pin code:");
+            int newPinCode = int.Parse(Console.ReadLine());
+            currentUser.PinCode = newPinCode;
+            Console.WriteLine("Pin code changed successfully.");
+        }
+    }
+
+    // Private Helper Methods
+    private Account GetAccountByCardNumber(string cardNumber)
+    {
+        Account acc;
+        try
+        {
+            acc = bank.GetAccountByCardNumber(cardNumber);
+        }
+        catch (BankException e)
+        {
+            logger.LogError(e, "Account lookup failed.");
+            Console.WriteLine(e.Message);
+            return null;
+        }
+        return acc;
+    }
+    private void CreateAccountHelper(Account acc)
+    {
         try
         {
             CheckAccountCredentials(acc);
@@ -79,19 +160,44 @@ class AccountService
 
         try
         {
-            bank.AddAccount(cardDetails, acc);
+            bank.AddAccount(acc);
         }
-        catch (ArgumentException e)
+        catch (BankException e)
         {
             logger.LogError(e, "Account creation failed.");
             Console.WriteLine(e.Message);
             return;
         }
 
+        currentUser = acc;
+        Console.WriteLine("Account created successfully.");
     }
 
-    public void MakeTransaction()
+
+    private void CheckAccountCredentials(Account account)
     {
-        throw new NotImplementedException();
+        if (account == null || account.Info == null || account.Info.CardDetails == null)
+            throw new BadCredentialsException("Missing account information.");
+
+        var info = account.Info;
+        var card = info.CardDetails;
+
+        if (string.IsNullOrWhiteSpace(info.FirstName) || string.IsNullOrWhiteSpace(info.LastName))
+            throw new BadCredentialsException("First name or last name cannot be empty.");
+
+        if (string.IsNullOrWhiteSpace(card.CardNumber) || card.CardNumber.Length != 16)
+            throw new BadCredentialsException("Card number must be 16 digits.");
+
+        if (string.IsNullOrWhiteSpace(card.ExpirationDate) || card.ExpirationDate.Length != 5 || card.ExpirationDate[2] != '/')
+            throw new BadCredentialsException("Expiration date must be in MM/YY format.");
+
+        if (string.IsNullOrWhiteSpace(card.CVC) || card.CVC.Length != 3)
+            throw new BadCredentialsException("CVC must be 3 digits.");
+
+        if (account.PinCode < 1000 || account.PinCode > 999999)
+            throw new BadCredentialsException("PIN code must be 4–6 digits.");
+
+        Console.WriteLine("✅ Account credentials look valid.");
     }
+
 }

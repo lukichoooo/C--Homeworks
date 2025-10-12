@@ -17,3 +17,13 @@ public class BadCredentialsException : Exception
 
     public BadCredentialsException(string message, Exception inner) : base(message, inner) { }
 }
+
+public class BankException : Exception
+{
+    public BankException() { }
+
+    public BankException(string message) : base(message) { }
+
+    public BankException(string message, Exception inner) : base(message, inner) { }
+}
+

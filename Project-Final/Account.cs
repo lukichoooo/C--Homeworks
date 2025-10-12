@@ -2,25 +2,23 @@ using MyProject.Exceptions;
 
 class Account
 {
-    public AccountInfo info { get; set; }
-    public int pinCode { get; set; }
-    public double balanceGEL { get; set; }
-    public double balanceUSD { get; set; }
-    public double balanceEUR { get; set; }
+    public AccountInfo Info { get; set; }
+    public int PinCode { get; set; }
+    public double BalanceGEL { get; set; }
+    public double BalanceUSD { get; set; }
+    public double BalanceEUR { get; set; }
 
     private Queue<Transaction> transactionsHistory = new Queue<Transaction>();
 
 
     public Account(AccountInfo accountInfo, int pinCode)
     {
-        this.info = accountInfo;
-        this.pinCode = pinCode;
-        this.balanceGEL = 0;
-        this.balanceUSD = 0;
-        this.balanceEUR = 0;
+        this.Info = accountInfo;
+        this.PinCode = pinCode;
+        this.BalanceGEL = 0;
+        this.BalanceUSD = 0;
+        this.BalanceEUR = 0;
     }
-
-
 
     public List<Transaction> GetTransactionsHistory()
     {
@@ -30,19 +28,19 @@ class Account
     public void Deposit(Transaction transaction)
     {
         AddTransaction(transaction);
-        balanceGEL += transaction.amountGEL;
-        balanceUSD += transaction.amountUSD;
-        balanceEUR += transaction.amountEUR;
+        BalanceGEL += transaction.AmountGEL;
+        BalanceUSD += transaction.AmountUSD;
+        BalanceEUR += transaction.AmountEUR;
     }
 
     public void Withdraw(Transaction transaction)
     {
-        if (transaction.amountGEL > balanceGEL || transaction.amountUSD > balanceUSD || transaction.amountEUR > balanceEUR)
+        if (transaction.AmountGEL > BalanceGEL || transaction.AmountUSD > BalanceUSD || transaction.AmountEUR > BalanceEUR)
             throw new InsufficientFundsException("Insufficient funds");
         AddTransaction(transaction);
-        balanceGEL -= transaction.amountGEL;
-        balanceUSD -= transaction.amountUSD;
-        balanceEUR -= transaction.amountEUR;
+        BalanceGEL -= transaction.AmountGEL;
+        BalanceUSD -= transaction.AmountUSD;
+        BalanceEUR -= transaction.AmountEUR;
     }
 
     private void AddTransaction(Transaction transaction)

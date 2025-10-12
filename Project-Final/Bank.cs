@@ -1,27 +1,41 @@
+using MyProject.Exceptions;
+
 class Bank
 {
-    // TODO: use files instead of collections
-    Dictionary<CardDetails, Account> accounts = new Dictionary<CardDetails, Account>();
-    Queue<Transaction> transactionsHistory = new Queue<Transaction>();
+    // Keyed by card number for fast lookup
+    private readonly Dictionary<string, Account> accountsByCard = new();
+    private readonly Queue<Transaction> transactionsHistory = new();
 
-    public void AddAccount(CardDetails cardDetails, Account account)
+    public void AddAccount(Account acc)
     {
-        if (accounts.ContainsKey(cardDetails))
-            throw new ArgumentException("Account already exists.");
-        accounts.Add(cardDetails, account);
+        string cardNumber = acc.Info.CardDetails.CardNumber;
+
+        if (accountsByCard.ContainsKey(cardNumber))
+            throw new BankException("Account with this card number already exists.");
+
+        accountsByCard[cardNumber] = acc;
     }
 
-    public Account GetAccount(CardDetails cardDetails)
+    public Account GetAccountByCardNumber(string cardNumber)
     {
-        if (!accounts.ContainsKey(cardDetails))
-            throw new ArgumentException("Account does not exist.");
-        return accounts[cardDetails];
+        if (cardNumber == null || !accountsByCard.TryGetValue(cardNumber, out var acc))
+            throw new BankException("Account does not exist.");
+        return acc;
     }
 
-    public void RemoveAccount(CardDetails cardDetails)
+    public void RemoveAccount(string cardNumber)
     {
-        if (!accounts.ContainsKey(cardDetails))
-            throw new ArgumentException("Account does not exist.");
-        accounts.Remove(cardDetails);
+        if (cardNumber == null || !accountsByCard.Remove(cardNumber))
+            throw new BankException("Account does not exist.");
+    }
+
+    public void AddTransaction(Transaction transaction)
+    {
+        transactionsHistory.Enqueue(transaction);
+    }
+
+    public IEnumerable<Transaction> GetTransactionHistory()
+    {
+        return transactionsHistory.ToList();
     }
 }
