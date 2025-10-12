@@ -2,7 +2,6 @@ using MyProject.Exceptions;
 
 class Bank
 {
-    // Keyed by card number for fast lookup
     private readonly Dictionary<string, Account> accountsByCard = new();
     private readonly Queue<Transaction> transactionsHistory = new();
 

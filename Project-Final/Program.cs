@@ -22,8 +22,9 @@ class MainClass
             Console.WriteLine("3. Logout");
             Console.WriteLine("4. Make a transaction");
             Console.WriteLine("5. Print history");
-            Console.WriteLine("6. Change pin");
-            Console.WriteLine("7. Exit");
+            Console.WriteLine("6. Print Balance");
+            Console.WriteLine("7. Change pin");
+            Console.WriteLine("8. Exit");
 
             switch (Console.ReadLine())
             {
@@ -43,9 +44,12 @@ class MainClass
                     accountService.PrintHistory();
                     break;
                 case "6":
-                    accountService.ChangePin();
+                    accountService.PrintBalance();
                     break;
                 case "7":
+                    accountService.ChangePin();
+                    break;
+                case "8":
                     Console.WriteLine("Goodbye! Logging you out...");
                     accountService.Logout();
                     exit = true;

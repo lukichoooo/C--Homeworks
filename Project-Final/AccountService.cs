@@ -108,7 +108,7 @@ class AccountService
         }
     }
 
-    internal void PrintHistory()
+    public void PrintHistory()
     {
         if (currentUser == null)
         {
@@ -131,8 +131,19 @@ class AccountService
         }
     }
 
+    public void PrintBalance()
+    {
+        if (currentUser == null)
+        {
+            Console.WriteLine("You are not logged in.");
+            return;
+        }
 
-    internal void ChangePin()
+        Console.WriteLine($"Balance: GEL {currentUser.BalanceGEL}, USD {currentUser.BalanceUSD}, EUR {currentUser.BalanceEUR}");
+    }
+
+
+    public void ChangePin()
     {
         if (currentUser == null)
         {
