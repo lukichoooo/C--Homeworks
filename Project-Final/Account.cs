@@ -8,7 +8,7 @@ class Account
     public double BalanceUSD { get; set; }
     public double BalanceEUR { get; set; }
 
-    private Queue<Transaction> transactionsHistory = new Queue<Transaction>();
+    public Queue<Transaction> TransactionsHistory { get; set; } = new Queue<Transaction>();
 
     public Account() { }
 
@@ -23,7 +23,7 @@ class Account
 
     public List<Transaction> GetTransactionsHistory()
     {
-        return transactionsHistory.ToList();
+        return TransactionsHistory.ToList();
     }
 
     public void Deposit(Transaction transaction)
@@ -46,10 +46,10 @@ class Account
 
     private void AddTransaction(Transaction transaction)
     {
-        transactionsHistory.Enqueue(transaction);
-        if (transactionsHistory.Count > 5)
+        TransactionsHistory.Enqueue(transaction);
+        if (TransactionsHistory.Count > 5)
         {
-            transactionsHistory.Dequeue();
+            TransactionsHistory.Dequeue();
         }
     }
 }
