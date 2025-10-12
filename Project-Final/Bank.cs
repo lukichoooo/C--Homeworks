@@ -2,39 +2,40 @@ using MyProject.Exceptions;
 
 class Bank
 {
-    private readonly Dictionary<string, Account> accountsByCard = new();
-    private readonly Queue<Transaction> transactionsHistory = new();
+    private readonly Repository repo;
+
+    public Bank()
+    {
+        repo = new Repository();
+    }
 
     public void AddAccount(Account acc)
     {
         string cardNumber = acc.Info.CardDetails.CardNumber;
 
-        if (accountsByCard.ContainsKey(cardNumber))
+        if (repo.ContainsAccount(cardNumber))
             throw new BankException("Account with this card number already exists.");
 
-        accountsByCard[cardNumber] = acc;
+        repo.AddAccount(acc);
     }
 
     public Account GetAccountByCardNumber(string cardNumber)
     {
-        if (cardNumber == null || !accountsByCard.TryGetValue(cardNumber, out var acc))
+        if (cardNumber == null || !repo.ContainsAccount(cardNumber))
             throw new BankException("Account does not exist.");
-        return acc;
+        return repo.GetAccountByCardNumber(cardNumber);
     }
 
     public void RemoveAccount(string cardNumber)
     {
-        if (cardNumber == null || !accountsByCard.Remove(cardNumber))
+        if (cardNumber == null || !repo.ContainsAccount(cardNumber))
             throw new BankException("Account does not exist.");
+
+        repo.RemoveAccount(cardNumber);
     }
 
-    public void AddTransaction(Transaction transaction)
+    internal void UpdateAccount(Account storedAccount)
     {
-        transactionsHistory.Enqueue(transaction);
-    }
-
-    public IEnumerable<Transaction> GetTransactionHistory()
-    {
-        return transactionsHistory.ToList();
+        repo.AddAccount(storedAccount);
     }
 }

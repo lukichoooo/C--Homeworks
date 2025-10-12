@@ -10,6 +10,7 @@ class Account
 
     private Queue<Transaction> transactionsHistory = new Queue<Transaction>();
 
+    public Account() { }
 
     public Account(AccountInfo accountInfo, int pinCode)
     {

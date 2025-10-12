@@ -34,7 +34,8 @@ class AccountService
         string CVC = Console.ReadLine();
 
         Console.WriteLine("please enter your pinCode!");
-        int pinCode = int.Parse(Console.ReadLine());
+        int pinCode;
+        int.TryParse(Console.ReadLine(), out pinCode);
 
         CardDetails cardDetails = new CardDetails(cardNumber, expirationDate, CVC);
         Account acc = new Account(new AccountInfo(firstName, lastName, cardDetails), pinCode);
@@ -47,7 +48,8 @@ class AccountService
         string cardNumber = Console.ReadLine();
 
         Console.WriteLine("Please enter your pin code:");
-        int pinCode = int.Parse(Console.ReadLine());
+        int pinCode;
+        int.TryParse(Console.ReadLine(), out pinCode);
 
         currentUser = GetAccountByCardNumber(cardNumber);
 
@@ -74,7 +76,8 @@ class AccountService
             string cardNumber = Console.ReadLine();
 
             Console.WriteLine("Please enter your pin code:");
-            int pinCode = int.Parse(Console.ReadLine());
+            int pinCode;
+            int.TryParse(Console.ReadLine(), out pinCode);
 
             currentUser = GetAccountByCardNumber(cardNumber);
 
@@ -85,7 +88,6 @@ class AccountService
             }
         }
 
-
         Console.WriteLine("Please select an option:");
         Console.WriteLine("1. Deposit");
         Console.WriteLine("2. Withdraw");
@@ -93,20 +95,59 @@ class AccountService
         switch (Console.ReadLine())
         {
             case "1":
-                Console.WriteLine("Please enter the amount to deposit:");
-                Transaction transaction = new Transaction("Deposit", double.Parse(Console.ReadLine()));
-                currentUser.Deposit(transaction);
+                PerformTransaction("Deposit");
                 break;
             case "2":
-                Console.WriteLine("Please enter the amount to withdraw:");
-                transaction = new Transaction("Withdraw", double.Parse(Console.ReadLine()));
-                currentUser.Withdraw(transaction);
+                PerformTransaction("Withdraw");
                 break;
             default:
                 Console.WriteLine("Invalid option.");
                 break;
         }
     }
+
+    private void PerformTransaction(string type)
+    {
+        Console.WriteLine($"Select currency to {type.ToLower()}: 1-GEL, 2-USD, 3-EUR");
+        string currency = Console.ReadLine();
+
+        Console.WriteLine($"Please enter the amount to {type.ToLower()}:");
+        if (!double.TryParse(Console.ReadLine(), out double amt))
+        {
+            Console.WriteLine("Invalid amount.");
+            return;
+        }
+
+        Transaction? t = currency switch
+        {
+            "1" => new Transaction(type, amt, 0, 0),
+            "2" => new Transaction(type, 0, amt, 0),
+            "3" => new Transaction(type, 0, 0, amt),
+            _ => null
+        };
+
+        if (t == null)
+        {
+            Console.WriteLine("Invalid currency option.");
+            return;
+        }
+
+        try
+        {
+            if (type == "Deposit")
+                currentUser.Deposit(t);
+            else
+                currentUser.Withdraw(t);
+
+            bank.UpdateAccount(currentUser);
+        }
+        catch (InsufficientFundsException ex)
+        {
+            logger.LogError(ex, "Insufficient funds.");
+            Console.WriteLine(ex.Message);
+        }
+    }
+
 
     public void PrintHistory()
     {
@@ -168,8 +209,9 @@ class AccountService
 
         try
         {
-            var storedAccount = bank.GetAccountByCardNumber(currentUser.Info.CardDetails.CardNumber);
+            Account storedAccount = bank.GetAccountByCardNumber(currentUser.Info.CardDetails.CardNumber);
             currentUser.PinCode = storedAccount.PinCode = newPinCode;
+            bank.UpdateAccount(storedAccount);
 
             Console.WriteLine("✅ PIN code changed successfully.");
         }
