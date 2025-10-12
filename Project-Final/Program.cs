@@ -18,9 +18,9 @@ class MainClass
         {
             Console.WriteLine("Please select an option:");
             Console.WriteLine("1. Create an account");
-            Console.WriteLine("2. Make a transaction");
-            Console.WriteLine("3. Login");
-            Console.WriteLine("4. Logout");
+            Console.WriteLine("2. Login");
+            Console.WriteLine("3. Logout");
+            Console.WriteLine("4. Make a transaction");
             Console.WriteLine("5. Print history");
             Console.WriteLine("6. Change pin");
             Console.WriteLine("7. Exit");

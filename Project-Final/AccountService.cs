@@ -111,25 +111,68 @@ class AccountService
     internal void PrintHistory()
     {
         if (currentUser == null)
+        {
             Console.WriteLine("You are not logged in.");
-        else
-            Console.WriteLine(currentUser.GetTransactionsHistory());
+            return;
+        }
+
+        var history = currentUser.GetTransactionsHistory();
+
+        if (history.Count == 0)
+        {
+            Console.WriteLine("No transactions found.");
+            return;
+        }
+
+        Console.WriteLine("Transaction history:");
+        foreach (var t in history)
+        {
+            Console.WriteLine($"{t.TransactionDate}: {t.TransactionType} — GEL {t.AmountGEL}, USD {t.AmountUSD}, EUR {t.AmountEUR}");
+        }
     }
+
 
     internal void ChangePin()
     {
         if (currentUser == null)
-            Console.WriteLine("You are not logged in.");
-        else
         {
-            Console.WriteLine("Please enter your new pin code:");
-            int newPinCode = int.Parse(Console.ReadLine());
-            currentUser.PinCode = newPinCode;
-            Console.WriteLine("Pin code changed successfully.");
+            Console.WriteLine("You are not logged in.");
+            return;
+        }
+
+        Console.WriteLine("Please enter your new pin code:");
+        string input = Console.ReadLine();
+
+        if (!int.TryParse(input, out int newPinCode))
+        {
+            Console.WriteLine("❌ Invalid input. PIN must be numeric.");
+            return;
+        }
+
+        if (newPinCode < 1000 || newPinCode > 999999)
+        {
+            Console.WriteLine("❌ PIN code must be 4–6 digits.");
+            return;
+        }
+
+        try
+        {
+            var storedAccount = bank.GetAccountByCardNumber(currentUser.Info.CardDetails.CardNumber);
+            currentUser.PinCode = storedAccount.PinCode = newPinCode;
+
+            Console.WriteLine("✅ PIN code changed successfully.");
+        }
+        catch (BankException e)
+        {
+            logger.LogError(e, "Failed to update PIN in the bank records.");
+            Console.WriteLine("⚠️ Failed to update PIN in the bank database.");
         }
     }
 
+
     // Private Helper Methods
+
+
     private Account GetAccountByCardNumber(string cardNumber)
     {
         Account acc;
