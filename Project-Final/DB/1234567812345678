@@ -1,1 +1,24 @@
-{"Info":{"FirstName":"John","LastName":"Doe","CardDetails":{"CardNumber":"1234567812345678","ExpirationDate":"12/28","CVC":"123"}},"PinCode":4321,"BalanceGEL":1,"BalanceUSD":0,"BalanceEUR":111111,"TransactionsHistory":[{"TransactionDate":"2025-10-12T19:12:22.9669458+04:00","TransactionType":"Deposit","AmountGEL":1,"AmountUSD":0,"AmountEUR":0}]}
+{
+    "Info": {
+        "FirstName": "John",
+        "LastName": "Doe",
+        "CardDetails": {
+            "CardNumber": "1234567812345678",
+            "ExpirationDate": "12/28",
+            "CVC": "123"
+        }
+    },
+    "PinCode": 4321,
+    "BalanceGEL": 1,
+    "BalanceUSD": 0,
+    "BalanceEUR": 111111,
+    "TransactionsHistory": [
+        {
+            "TransactionDate": "2025-10-12T19:12:22.9669458+04:00",
+            "TransactionType": "Deposit",
+            "AmountGEL": 1,
+            "AmountUSD": 0,
+            "AmountEUR": 0
+        }
+    ]
+}
