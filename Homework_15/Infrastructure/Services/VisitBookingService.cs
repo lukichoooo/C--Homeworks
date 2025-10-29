@@ -5,17 +5,25 @@ namespace Infrastructure.Services;
 
 public class VisitBookingService : IBookingService<Visit>
 {
-    public Visit Book(Visit booking) =>
-        new Visit
-        {
-            FirstName = "Luka",
-            LastName = "Khundadze",
-            Doctor = "Doc",
-            Time = DateTime.Now,
-        };
+    private IBookingRepo<Visit> _repo;
+    private IBookingValidator<Visit> _validator;
+
+    public VisitBookingService(IBookingRepo<Visit> repo, IBookingValidator<Visit> validator)
+    {
+        _validator = validator;
+        _repo = repo;
+    }
+
+    public Visit Book(Visit booking)
+    {
+        if (!_validator.Validate(booking))
+            throw new ArgumentException("Invalid booking data.");
+
+        return _repo.Book(booking);
+    }
 
     public List<Visit> GetBookings()
     {
-        return new List<Visit>();
+        return _repo.GetBookings();
     }
 }

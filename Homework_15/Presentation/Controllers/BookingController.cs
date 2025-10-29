@@ -19,12 +19,16 @@ public class BookingController : ControllerBase
     [HttpGet("Bookings")]
     public IActionResult Bookings()
     {
-        return Ok("Here is List of bookings!");
+        return Ok(_bookingService.GetBookings().Select(x => x.ToString()));
     }
 
     [HttpPost("Book")]
     public IActionResult Book(Visit visit)
     {
-        return Ok(_bookingService.Book(visit).ToString() + " has been booked!");
+        var booked = _bookingService.Book(visit);
+        if (booked == null)
+            return BadRequest("Invalid input");
+
+        return Ok($"{booked.FirstName} has been booked!");
     }
 }
