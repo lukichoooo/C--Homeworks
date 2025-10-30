@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Presentation.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("Booking")]
 public class BookingController : ControllerBase
 {
     private readonly IBookingService<Visit> _bookingService;

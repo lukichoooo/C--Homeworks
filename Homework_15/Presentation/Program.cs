@@ -20,4 +20,20 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+app.Use(
+    async (context, next) =>
+    {
+        if (context.Request.Path.ToString().ToLower() == "/booking/book")
+        {
+            if (builder.Configuration.GetValue<bool>("Booking:BookingNotAllowed"))
+            {
+                context.Response.StatusCode = 403;
+                await context.Response.WriteAsync("Booking is not allowed");
+                return;
+            }
+        }
+        await next();
+    }
+);
+
 app.Run();

@@ -12,7 +12,7 @@ public class VisitBookingRepo : IBookingRepo<Visit>
     {
         List<Visit> bookings = GetBookings();
         bookings.Add(booking);
-        string json = null;
+        string json = string.Empty;
         try
         {
             json = JsonSerializer.Serialize(bookings);
