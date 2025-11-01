@@ -87,24 +87,4 @@ namespace Training
             return sum(ref u.left, L, mid, qL, qR) + sum(ref u.right, mid + 1, R, qL, qR);
         }
     }
-
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            DST st = new DST(10);
-            st.update(0, 0, 10);
-            st.update(1, 1, 10);
-            st.update(2, 2, 10);
-            st.update(3, 3, 10);
-            st.update(4, 4, 10);
-            st.update(5, 5, 10);
-            st.update(6, 6, 10);
-            st.update(7, 7, 10);
-            st.update(8, 8, 10);
-            st.update(9, 9, 10);
-
-            Console.WriteLine(st.sum(0, 9));
-        }
-    }
 }

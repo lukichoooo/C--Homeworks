@@ -1,0 +1,6 @@
+@Homework_16_HostAddress = http://localhost:5114
+
+GET {{Homework_16_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
