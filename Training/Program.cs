@@ -1,90 +1,62 @@
-using System;
 
-namespace Training
+public record Employee(int Id, string Name, int DepartmentId);
+
+public record Department(int Id, string Name);
+
+
+public class Program
 {
-    class DST
+    public static void Main(string[] args)
     {
-        private class Node
+        Console.WriteLine("Helllloooowww");
+
+        List<Employee> employees = new() {
+
+            new Employee(1, "John Doe", 1),
+            new Employee(2, "Jane Smith", 2),
+            new Employee(3, "Michael Johnson", 3),
+            new Employee(4, "Emily Davis", 4),      // no such department
+            new Employee(5, "Daniel Wilson", 1),
+            new Employee(6, "Sophia Martinez", 2),
+            new Employee(7, "William Brown", 3),
+            new Employee(8, "Olivia Garcia", 5),    // invalid department
+            new Employee(9, "James Miller", 2),
+            new Employee(10, "Isabella Rodriguez", 3),
+            new Employee(11, "Benjamin Lee", 1),
+            new Employee(12, "Ava Gonzalez", 2),
+            new Employee(20, "Jack Allen", 99),     // invalid department
+
+        };
+
+        List<Department> departments = new() {
+            new Department(1, "Sales"),
+            new Department(2, "IT"),
+            new Department(3, "HR"),
+        };
+
+        var result = from emp in employees
+                     join dep in departments
+                     on emp.DepartmentId equals dep.Id
+                     into emp_dep
+                     select new
+                     {
+                         EmpId = emp.Id,
+                         DepId = emp_dep
+                     };
+
+        var result_2 = employees.Join(departments,
+                emp => emp.DepartmentId,
+                dep => dep.Id,
+                (emp, dep) => new
+                {
+                    EmpId = emp.Id,
+                    DepId = dep.Id
+                });
+
+        foreach (var item in result_2)
         {
-            public int val = 0,
-                lazy = 0;
-            public int L = 0,
-                R = 0;
-            public Node left = null,
-                right = null;
-
-            public Node(int l, int r)
-            {
-                L = l;
-                R = r;
-            }
-        }
-
-        private Node root;
-        readonly int N;
-
-        public DST(int n)
-        {
-            N = n;
-            root = new Node(0, N - 1);
-        }
-
-        private void push(Node u, int L, int R)
-        {
-            if (u == null || u.lazy == 0)
-                return;
-            int mid = (u.L + u.R) / 2;
-            if (u.left == null)
-                u.left = new Node(u.L, mid);
-            if (u.right == null)
-                u.right = new Node(mid + 1, u.R);
-
-            u.left.val += u.lazy * (mid - u.L + 1);
-            u.right.val += u.lazy * (u.R - mid);
-
-            u.left.lazy += u.lazy;
-            u.right.lazy += u.lazy;
-            u.lazy = 0;
-        }
-
-        public void update(int L, int R, int val) => update(ref root, root.L, root.R, L, R, val);
-
-        public int sum(int L, int R) => sum(ref root, root.L, root.R, L, R);
-
-        private void update(ref Node u, int L, int R, int qL, int qR, int val)
-        {
-            if (L > qR || R < qL)
-                return;
-            if (u == null)
-                u = new Node(L, R);
-            if (L >= qL && qR >= R)
-            {
-                u.lazy += val;
-                u.val += val * (R - L + 1);
-                return;
-            }
-
-            push(u, L, R);
-            int mid = (L + R) / 2;
-
-            update(ref u.left, L, mid, qL, qR, val);
-            update(ref u.right, mid + 1, R, qL, qR, val);
-
-            u.val = (u.left?.val ?? 0) + (u.right?.val ?? 0);
-        }
-
-        private int sum(ref Node u, int L, int R, int qL, int qR)
-        {
-            if (u == null || L > qR || R < qL)
-                return 0;
-
-            push(u, L, R);
-
-            if (L >= qL && R <= qR)
-                return u.val;
-
-            int mid = (L + R) / 2;
-            return sum(ref u.left, L, mid, qL, qR) + sum(ref u.right, mid + 1, R, qL, qR);
+            Console.WriteLine(item.EmpId + " " + item.DepId);
+            Console.WriteLine();
         }
     }
 }

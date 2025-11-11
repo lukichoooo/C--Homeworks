@@ -1,15 +1,13 @@
 using Core.Entities;
 
-namespace Core.Interfaces
-{
-    public interface IPersonRepo
-    {
-        public Task<bool> Exists(int id);
-        public Task<Person> GetById(int id);
-        public Task<Person> Create(Person person);
-        public Task<Person> Update(Person person);
-        public Task<Person> Delete(int id);
-        public Task<Dictionary<int, Person>> GetAll();
-        public Task SaveAll(Dictionary<int, Person> persons);
-    }
+namespace Core.Interfaces;
+
+public interface IPersonRepo {
+    public Task<bool> ExistsAsync(int id);
+    public Task<Person> GetByIdAsync(int id);
+    public Task<Person> CreateAsync(Person person);
+    public Task<Person> UpdateAsync(Person person);
+    public Task<Person> DeleteAsync(int id);
+    public Task<Dictionary<int, Person>> GetAllAsync();
+    public Task SaveAllAsync(Dictionary<int, Person> persons);
 }

@@ -22,24 +22,24 @@ public class PersonRepo : IPersonRepo
             File.WriteAllText(_id_count_Path, "0");
     }
 
-    public async Task<bool> Exists(int id)
+    public async Task<bool> ExistsAsync(int id)
     {
-        Dictionary<int, Person> persons = await GetAll();
+        Dictionary<int, Person> persons = await GetAllAsync();
         return persons.ContainsKey(id);
     }
 
-    public async Task<Person> GetById(int id)
+    public async Task<Person> GetByIdAsync(int id)
     {
-        Dictionary<int, Person> persons = await GetAll();
+        Dictionary<int, Person> persons = await GetAllAsync();
         return persons[id];
     }
 
-    public async Task<Person> Create(Person person)
+    public async Task<Person> CreateAsync(Person person)
     {
-        Dictionary<int, Person> persons = await GetAll();
+        Dictionary<int, Person> persons = await GetAllAsync();
         person.Id = await getAndIncrementId();
         persons[person.Id] = person;
-        await SaveAll(persons);
+        await SaveAllAsync(persons);
         return person;
     }
 
@@ -52,21 +52,21 @@ public class PersonRepo : IPersonRepo
         return id;
     }
 
-    public async Task<Person> Delete(int id)
+    public async Task<Person> DeleteAsync(int id)
     {
-        Dictionary<int, Person> persons = await GetAll();
+        Dictionary<int, Person> persons = await GetAllAsync();
         Person person = persons[id];
         persons.Remove(id);
-        await SaveAll(persons);
+        await SaveAllAsync(persons);
         return person;
     }
 
-    public async Task<Person> Update(Person person)
+    public async Task<Person> UpdateAsync(Person person)
     {
         PersonDto personDto = _personMapper.ToDto(person);
-        Dictionary<int, Person> persons = await GetAll();
+        Dictionary<int, Person> persons = await GetAllAsync();
         update(persons[personDto.Id], personDto);
-        await SaveAll(persons);
+        await SaveAllAsync(persons);
         return persons[personDto.Id];
     }
 
@@ -76,17 +76,17 @@ public class PersonRepo : IPersonRepo
         person.LastName = newPerson.LastName;
     }
 
-    public async Task<Dictionary<int, Person>> GetAll()
+    public async Task<Dictionary<int, Person>> GetAllAsync()
     {
         string json = await File.ReadAllTextAsync(_db_path);
         if (string.IsNullOrWhiteSpace(json))
             return new Dictionary<int, Person>();
 
-        return JsonSerializer.Deserialize<Dictionary<int, Person>>(json)
-            ?? new Dictionary<int, Person>();
+        return JsonSerializer.Deserialize<Dictionary<int, Person>>(json) ??
+               new Dictionary<int, Person>();
     }
 
-    public async Task SaveAll(Dictionary<int, Person> persons)
+    public async Task SaveAllAsync(Dictionary<int, Person> persons)
     {
         string json = JsonSerializer.Serialize(persons);
         await File.WriteAllTextAsync(_db_path, json);
