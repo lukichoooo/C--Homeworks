@@ -1,3 +1,5 @@
+using Infrastructure.Contexts;
+using Microsoft.EntityFrameworkCore;
 using Core.Interfaces;
 using FluentValidation;
 using Infrastructure.Repos;
@@ -10,8 +12,14 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// Add DbContext with SQL Server
+builder.Services.AddDbContext<PersonContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
 builder.Services.AddScoped<IPersonService, PersonService>();
-builder.Services.AddScoped<IPersonRepo, PersonRepo>();
+// builder.Services.AddScoped<IPersonRepo, PersonRepo>();
+builder.Services.AddScoped<IPersonRepo, PersonRepoDB>();
 builder.Services.AddScoped<IPersonMapper, PersonMapper>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<PersonUpdateValidator>();
@@ -24,6 +32,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 
 app.UseAuthorization();
 

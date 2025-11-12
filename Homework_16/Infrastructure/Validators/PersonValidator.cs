@@ -18,19 +18,17 @@ public class PersonCreateValidator : AbstractValidator<PersonCreateDto>
     }
 }
 
+
 public class PersonUpdateValidator : AbstractValidator<PersonDto>
 {
-    private IPersonService _personService;
-
     public PersonUpdateValidator(IPersonService personService)
     {
-        _personService = personService;
-    }
+        RuleFor(x => x.Id)
+            .MustAsync(async (id, token) => await personService.Exists(id))
+            .WithMessage("Person does not exist.");
 
-    public PersonUpdateValidator()
-    {
-        RuleFor(x => x.Id).MustAsync(async (id, token) => await _personService.Exists(id));
-        RuleFor(x => x.FirstName).NotEmpty().MinimumLength(0).MaximumLength(50);
-        RuleFor(x => x.LastName).NotEmpty().MinimumLength(0).MaximumLength(50);
+        RuleFor(x => x.FirstName).NotEmpty().MaximumLength(50);
+        RuleFor(x => x.LastName).NotEmpty().MaximumLength(50);
     }
 }
+

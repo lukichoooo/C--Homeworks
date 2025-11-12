@@ -6,7 +6,6 @@ namespace Infrastructure.Services;
 
 public class PersonMapper : IPersonMapper
 {
-    int idCount = 0;
 
     public Person ToPerson(PersonDto personUpdateDto)
     {
@@ -22,7 +21,6 @@ public class PersonMapper : IPersonMapper
     {
         return new Person
         {
-            Id = Interlocked.Increment(ref idCount),
             CreateDate = personCreateDto.CreateDate,
             FirstName = personCreateDto.FirstName,
             LastName = personCreateDto.LastName,
@@ -32,7 +30,6 @@ public class PersonMapper : IPersonMapper
             PersonAddress = personCreateDto.PersonAddress,
         };
     }
-
     public PersonDto ToDto(Person person)
     {
         return new PersonDto
