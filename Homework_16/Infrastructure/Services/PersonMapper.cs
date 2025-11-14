@@ -25,6 +25,7 @@ public class PersonMapper : IPersonMapper
             LastName = dto.LastName,
             Email = dto.Email,
             Password = dto.Password,
+            Role = dto.Role,
             JobPosition = dto.JobPosition,
             Salary = dto.Salary,
             WorkExperience = dto.WorkExperience,
@@ -40,6 +41,7 @@ public class PersonMapper : IPersonMapper
             Password = dto.Password,
         };
     }
+
     public PersonDto ToDto(Person person)
     {
         return new PersonDto

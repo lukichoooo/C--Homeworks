@@ -81,6 +81,9 @@ namespace Infrastructure.Migrations
                     b.Property<int>("PersonAddressId")
                         .HasColumnType("int");
 
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
                     b.Property<double>("Salary")
                         .HasColumnType("float");
 

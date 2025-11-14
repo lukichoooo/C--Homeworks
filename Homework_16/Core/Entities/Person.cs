@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Core.Enums;
 
 namespace Core.Entities;
 
@@ -8,6 +9,7 @@ public class Person
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int Id { get; set; }
+    public Roles Role { get; set; }
     public DateTime CreateDate { get; set; }
     public string FirstName { get; set; }
     public string LastName { get; set; }

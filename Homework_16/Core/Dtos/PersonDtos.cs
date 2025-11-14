@@ -1,4 +1,5 @@
 using Core.Entities;
+using Core.Enums;
 
 namespace Core.Dtos;
 
@@ -14,6 +15,7 @@ public record PersonRegisterDto(
     string LastName,
     string Email,
     string Password,
+    Roles Role,
     String JobPosition,
     double Salary,
     double WorkExperience,

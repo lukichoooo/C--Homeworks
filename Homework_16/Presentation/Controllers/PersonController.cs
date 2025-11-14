@@ -24,6 +24,7 @@ public class PersonController : ControllerBase
     //     return Ok(created);
     // }
 
+    [Authorize(Roles = "Admin")]
     [HttpPut]
     public async Task<IActionResult> UpdatePerson([FromBody] PersonDto person)
     {
@@ -31,6 +32,7 @@ public class PersonController : ControllerBase
         return Ok(updated);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeletePerson(int id)
     {

@@ -25,7 +25,8 @@ public class JwtService : IJwtService
         var claims = new[]
         {
             new Claim(ClaimTypes.NameIdentifier, person.Id.ToString()),
-            new Claim(ClaimTypes.Email, person.Email)
+            new Claim(ClaimTypes.Email, person.Email),
+            new Claim(ClaimTypes.Role, person.Role.ToString())
         };
         var token = new JwtSecurityToken(
             claims: claims,
