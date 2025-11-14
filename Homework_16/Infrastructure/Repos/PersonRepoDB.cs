@@ -16,8 +16,7 @@ public class PersonRepoDB : IPersonRepo
         return await _context.Persons.ToDictionaryAsync(p => p.Id);
     }
 
-    public async Task<Person?>
-    GetByIdAsync(int id) => await _context.Persons.FindAsync(id);
+    public async Task<Person?> GetByIdAsync(int id) => await _context.Persons.FindAsync(id);
 
     public async Task<Person> CreateAsync(Person person)
     {
@@ -25,6 +24,7 @@ public class PersonRepoDB : IPersonRepo
         await _context.SaveChangesAsync();
         return person;
     }
+
     public async Task<Person> UpdateAsync(Person person)
     {
         var existing = await _context.Persons.FindAsync(person.Id);
@@ -50,17 +50,15 @@ public class PersonRepoDB : IPersonRepo
         return existing;
     }
 
-    public async Task<bool>
-    ExistsAsync(int id) => await _context.Persons.AnyAsync(p => p.Id == id);
+    public async Task<bool> ExistsAsync(int id) => await _context.Persons.AnyAsync(p => p.Id == id);
 
     public async Task SaveAllAsync(Dictionary<int, Person> persons)
     {
-        foreach (var p in persons.Values)
-            if (await _context.Persons.AnyAsync(x => x.Id == p.Id))
-                throw new ArgumentException(
-                    $"Person with Id {p.Id} already exists");
-
         await _context.Persons.AddRangeAsync(persons.Values);
         await _context.SaveChangesAsync();
     }
+
+    public async Task<Person?> GetByEmailAsync(string email)
+        => await _context.Persons.FirstOrDefaultAsync(p => p.Email == email);
+
 }

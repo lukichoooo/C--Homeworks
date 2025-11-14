@@ -1,9 +1,11 @@
 using Core.Dtos;
 using Core.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Presentation.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class PersonController : ControllerBase
@@ -15,12 +17,12 @@ public class PersonController : ControllerBase
         _personService = personService;
     }
 
-    [HttpPost]
-    public async Task<IActionResult> AddPerson([FromBody] PersonCreateDto person)
-    {
-        var created = await _personService.CreateAsync(person);
-        return Ok(created);
-    }
+    // [HttpPost]
+    // public async Task<IActionResult> AddPerson([FromBody] PersonRegisterDto person)
+    // {
+    //     var created = await _personService.CreateAsync(person);
+    //     return Ok(created);
+    // }
 
     [HttpPut]
     public async Task<IActionResult> UpdatePerson([FromBody] PersonDto person)

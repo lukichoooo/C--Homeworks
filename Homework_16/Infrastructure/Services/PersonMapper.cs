@@ -7,27 +7,37 @@ namespace Infrastructure.Services;
 public class PersonMapper : IPersonMapper
 {
 
-    public Person ToPerson(PersonDto personUpdateDto)
+    public Person ToPerson(PersonDto dto)
     {
         return new Person
         {
-            Id = personUpdateDto.Id,
-            FirstName = personUpdateDto.FirstName,
-            LastName = personUpdateDto.LastName,
+            Id = dto.Id,
+            FirstName = dto.FirstName,
+            LastName = dto.LastName,
         };
     }
 
-    public Person ToPerson(PersonCreateDto personCreateDto)
+    public Person ToPerson(PersonRegisterDto dto)
     {
         return new Person
         {
-            CreateDate = personCreateDto.CreateDate,
-            FirstName = personCreateDto.FirstName,
-            LastName = personCreateDto.LastName,
-            JobPosition = personCreateDto.JobPosition,
-            Salary = personCreateDto.Salary,
-            WorkExperience = personCreateDto.WorkExperience,
-            PersonAddress = personCreateDto.PersonAddress,
+            FirstName = dto.FirstName,
+            LastName = dto.LastName,
+            Email = dto.Email,
+            Password = dto.Password,
+            JobPosition = dto.JobPosition,
+            Salary = dto.Salary,
+            WorkExperience = dto.WorkExperience,
+            PersonAddress = dto.PersonAddress,
+        };
+    }
+
+    public Person ToPerson(PersonLoginDto dto)
+    {
+        return new Person
+        {
+            Email = dto.Email,
+            Password = dto.Password,
         };
     }
     public PersonDto ToDto(Person person)

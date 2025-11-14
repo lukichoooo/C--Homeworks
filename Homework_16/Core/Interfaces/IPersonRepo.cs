@@ -2,8 +2,10 @@ using Core.Entities;
 
 namespace Core.Interfaces;
 
-public interface IPersonRepo {
+public interface IPersonRepo
+{
     public Task<bool> ExistsAsync(int id);
+    public Task<Person?> GetByEmailAsync(string email);
     public Task<Person> GetByIdAsync(int id);
     public Task<Person> CreateAsync(Person person);
     public Task<Person> UpdateAsync(Person person);

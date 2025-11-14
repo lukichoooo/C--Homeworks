@@ -1,7 +1,7 @@
 using Core.Entities;
 using FluentValidation;
 
-namespace Infrastructure.Validators;
+namespace Presentation.Validators;
 
 public class AddressValidator : AbstractValidator<Address>
 {

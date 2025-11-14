@@ -4,7 +4,11 @@ using Core.Interfaces;
 using FluentValidation;
 using Infrastructure.Repos;
 using Infrastructure.Services;
-using Infrastructure.Validators;
+using Presentation.Validators;
+using Core.Settings;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,8 +26,36 @@ builder.Services.AddScoped<IPersonService, PersonService>();
 builder.Services.AddScoped<IPersonRepo, PersonRepoDB>();
 builder.Services.AddScoped<IPersonMapper, PersonMapper>();
 
-builder.Services.AddValidatorsFromAssemblyContaining<PersonUpdateValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<PersonCreateValidator>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IJwtService, JwtService>();
+
+builder.Services.AddValidatorsFromAssemblyContaining<PersonDtoValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<PersonRegisterValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<PersonLoginValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<AddressValidator>();
+
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
+
+builder.Services.AddSingleton(sp =>
+    sp.GetRequiredService<IOptions<JwtSettings>>().Value);
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = "JwtBearer";
+    options.DefaultChallengeScheme = "JwtBearer";
+})
+.AddJwtBearer("JwtBearer", jwtBearerOptions =>
+{
+    jwtBearerOptions.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"])),
+        ValidateIssuer = false,
+        ValidateAudience = false,
+        ValidateLifetime = true,
+        ClockSkew = TimeSpan.FromMinutes(10)
+    };
+});
 
 var app = builder.Build();
 
@@ -33,7 +65,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

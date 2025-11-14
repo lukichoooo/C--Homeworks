@@ -19,9 +19,11 @@ public class PersonService : IPersonService
 
     public Task<bool> Exists(int id) { return _personRepo.ExistsAsync(id); }
 
-    public async Task<PersonDto> CreateAsync(PersonCreateDto personCreateDto)
+
+
+    public async Task<PersonDto> CreateAsync(PersonRegisterDto dto)
     {
-        Person person = _personMapper.ToPerson(personCreateDto);
+        Person person = _personMapper.ToPerson(dto);
         return _personMapper.ToDto(await _personRepo.CreateAsync(person));
     }
 

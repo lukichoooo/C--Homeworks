@@ -5,7 +5,8 @@ namespace Core.Interfaces;
 
 public interface IPersonMapper
 {
-    Person ToPersonAutoId(PersonCreateDto personCreateDto);
-    Person ToPerson(PersonDto personUpdateDto);
+    Person ToPerson(PersonDto dto);
+    Person ToPerson(PersonLoginDto dto);
+    Person ToPerson(PersonRegisterDto dto);
     PersonDto ToDto(Person person);
 }

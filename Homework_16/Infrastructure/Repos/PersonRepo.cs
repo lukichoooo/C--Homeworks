@@ -91,4 +91,15 @@ public class PersonRepo : IPersonRepo
         string json = JsonSerializer.Serialize(persons);
         await File.WriteAllTextAsync(_db_path, json);
     }
+
+
+    public async Task<Person?> GetByEmailAsync(string email)
+    {
+        string json = await File.ReadAllTextAsync(_db_path);
+        var personsDict = JsonSerializer.Deserialize<Dictionary<int, Person>>(json)
+                          ?? new Dictionary<int, Person>();
+
+        return personsDict.Values.FirstOrDefault(x => x.Email == email);
+    }
+
 }
