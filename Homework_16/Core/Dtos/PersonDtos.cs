@@ -16,7 +16,7 @@ public record PersonRegisterDto(
     string Email,
     string Password,
     Roles Role,
-    String JobPosition,
+    string JobPosition,
     double Salary,
     double WorkExperience,
     Address PersonAddress

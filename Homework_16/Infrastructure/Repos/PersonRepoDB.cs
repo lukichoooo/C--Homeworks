@@ -29,7 +29,7 @@ public class PersonRepoDB : IPersonRepo
     {
         var existing = await _context.Persons.FindAsync(person.Id);
         if (existing == null)
-            throw new ArgumentException("Person not found");
+            throw new KeyNotFoundException("Person not found");
 
         existing.FirstName = person.FirstName;
         existing.LastName = person.LastName;
@@ -42,7 +42,7 @@ public class PersonRepoDB : IPersonRepo
     {
         var existing = await _context.Persons.FindAsync(id);
         if (existing == null)
-            throw new ArgumentException("Person not found");
+            throw new KeyNotFoundException("Person not found");
 
         _context.Persons.Remove(existing);
 

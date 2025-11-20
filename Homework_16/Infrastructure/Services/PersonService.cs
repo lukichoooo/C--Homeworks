@@ -17,9 +17,7 @@ public class PersonService : IPersonService
         _personMapper = personMapper;
     }
 
-    public Task<bool> Exists(int id) { return _personRepo.ExistsAsync(id); }
-
-
+    public Task<bool> Exists(int id) => _personRepo.ExistsAsync(id);
 
     public async Task<PersonDto> CreateAsync(PersonRegisterDto dto)
     {
@@ -35,8 +33,8 @@ public class PersonService : IPersonService
     public async Task<List<PersonDto>> GetAllAsync()
     {
         Dictionary<int, Person> persons = await _personRepo.GetAllAsync();
-        List<Person> personList = persons.Values.ToList();
-        return personList.Select(_personMapper.ToDto).ToList();
+        List<Person> personList = [.. persons.Values];
+        return personList.ConvertAll(_personMapper.ToDto);
     }
 
     public async Task<PersonDto> GetByIdAsync(int id)
@@ -48,7 +46,7 @@ public class PersonService : IPersonService
     public async Task<PersonDto> UpdateAsync(PersonDto dto)
     {
         Person person = _personMapper.ToPerson(dto);
-        if ((await _personRepo.ExistsAsync(person.Id)) == false)
+        if (!await _personRepo.ExistsAsync(person.Id))
             throw new ArgumentException("Person not found");
         return _personMapper.ToDto(await _personRepo.UpdateAsync(person));
     }

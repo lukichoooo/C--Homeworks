@@ -1,10 +1,12 @@
+using System.Collections;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Core.Enums;
 
 namespace Core.Entities;
 
-public class Person
+public class Person : IEquatable<Person>
+
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -19,4 +21,15 @@ public class Person
     public double Salary { get; set; }
     public double WorkExperience { get; set; }
     public Address PersonAddress { get; set; }
+
+    public bool Equals(Person? other)
+    {
+        return Id == other.Id;
+    }
+
+    public int GetHashCode(object obj)
+
+    {
+        return Id.GetHashCode();
+    }
 }

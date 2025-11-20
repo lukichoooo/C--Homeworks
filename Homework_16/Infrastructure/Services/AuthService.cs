@@ -22,7 +22,7 @@ public class AuthService : IAuthService
     {
         Person? person = await _personRepo.GetByEmailAsync(personLoginDto.Email);
         if (person == null)
-            throw new ArgumentException("Person not found");
+            throw new KeyNotFoundException("Person not found");
         if (person.Password != personLoginDto.Password)
             throw new ArgumentException("Incorrect password");
 

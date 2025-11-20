@@ -11,16 +11,16 @@ namespace Infrastructure.Services;
 public class JwtService : IJwtService
 {
 
-    private readonly JwtSettings _jwtSettings;
+    private readonly JwtSettings _settings;
 
     public JwtService(JwtSettings jwtSettings)
     {
-        _jwtSettings = jwtSettings;
+        _settings = jwtSettings;
     }
 
     public string GenerateToken(Person person)
     {
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_settings.Key));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
         var claims = new[]
         {
@@ -29,12 +29,11 @@ public class JwtService : IJwtService
             new Claim(ClaimTypes.Role, person.Role.ToString())
         };
         var token = new JwtSecurityToken(
+            issuer: _settings.Issuer,
+            audience: _settings.Audience,
             claims: claims,
-            signingCredentials: credentials,
-            issuer: _jwtSettings.Issuer,
-            audience: _jwtSettings.Audience,
-            expires: DateTime.UtcNow.AddMinutes(_jwtSettings.ExpireMinutes)
-            );
+            expires: DateTime.UtcNow.AddMinutes(_settings.ExpireMinutes),
+            signingCredentials: credentials);
         var tokenHandler = new JwtSecurityTokenHandler();
         return tokenHandler.WriteToken(token);
     }
