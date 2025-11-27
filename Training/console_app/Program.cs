@@ -1,10 +1,10 @@
 
 public record Person(int Id, string FirstName, string LastName, int BirthYear, int CompanyId);
 public record Job(int Id, string Company);
-
 public class Program
 {
 
+    delegate void PrintPeople<T>(IEnumerable<T> eople);
     public static void Main(string[] args)
     {
 
@@ -49,7 +49,9 @@ public class Program
 
         Console.WriteLine();
 
-        foreach (var r in res)
-            Console.WriteLine($"{r.FirstName} {r.LastName} works for {r.CompanyId}");
+
+        PrintPeople myDel<typeof(res) > = (list) => list.ToList().ForEach(x => Console.WriteLine($"{x.FirstName} {x.LastName} works for {x.CompanyId}"));
+
+        myDel(res);
     }
 }
